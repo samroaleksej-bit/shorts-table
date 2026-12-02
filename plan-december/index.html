@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контент-план на декабрь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: month grid Mon-Sun, one cell per day, entries split into morning / evening / no time. Collapses to a day list on phones. */
+:root{
+  --bg:#f4f2f7; --panel:#ffffff; --ink:#1b1630; --muted:#6a6480; --line:#e2deeb; --accent:#6a3df0; --off:#ebe8f1;
+  --lesha:#6a3df0; --danya:#0e8f8a; --ilya:#c2571a; --ask:#b02a86; --comedy:#8a7a12; --arena:#c8322b; --stream:#1f6fd1; --open:#6a6480;
+  --display:"Unbounded","Arial Black",sans-serif; --body:"Onest","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131022; --panel:#1d1933; --ink:#f1eefb; --muted:#a39dbd; --line:#322c4d; --accent:#a488ff; --off:#171429;
+    --lesha:#a488ff; --danya:#3fd0ca; --ilya:#f39a5c; --ask:#f070c4; --comedy:#d8c64a; --arena:#ff6f66; --stream:#6aa9ff; --open:#a39dbd; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131022; --panel:#1d1933; --ink:#f1eefb; --muted:#a39dbd; --line:#322c4d; --accent:#a488ff; --off:#171429;
+  --lesha:#a488ff; --danya:#3fd0ca; --ilya:#f39a5c; --ask:#f070c4; --comedy:#d8c64a; --arena:#ff6f66; --stream:#6aa9ff; --open:#a39dbd; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.4}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(24px,4.6vw,34px);line-height:1.15;margin:0;text-wrap:balance}
+.lead{margin:8px 0 0;color:var(--muted);max-width:65ch}
+.rules{display:flex;flex-wrap:wrap;gap:10px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+.rule b{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button.chip{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+button.chip i{width:10px;height:10px;border-radius:50%}
+button.chip:hover{border-color:var(--accent)}
+button.chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.head,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.head span{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:0 4px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:128px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.day.out{background:var(--off);border-style:dashed}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.num{font-family:var(--display);font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.num small{font-family:var(--body);font-weight:500;font-size:12px;color:var(--muted)}
+.slot{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.ev{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:6px;padding:4px 7px;font-size:13px;overflow-wrap:anywhere}
+.ev.q{border-left-style:dashed;background:none;border:1px dashed var(--c);color:var(--muted)}
+.ev.dim{opacity:.22}
+.empty{color:var(--muted);font-size:12px}
+footer{color:var(--muted);font-size:13px;max-width:70ch}
+@media (max-width:820px){
+  .head{display:none}
+  .grid{grid-template-columns:1fr}
+  .day{min-height:0}
+  .day.out.blank{display:none}
+  .num small{display:inline}
+}
+@media (min-width:821px){.num small{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Контент-план на декабрь 2026</h1>
+    <p class="lead">Что и когда выходит на канале. Нажмите на имя или рубрику, чтобы подсветить только её. Пунктиром отмечены свободные слоты и то, что ещё под вопросом.</p>
+  </header>
+
+  <section class="rules" aria-label="Постоянные слоты">
+    <div class="rule"><b>Чт и пт, вечер</b>лорный и кампейный контент</div>
+    <div class="rule"><b>Пт и вс, утро</b>Арена</div>
+    <div class="rule"><b>Среда, 19:00 мск</b>стрим, подробности в Telegram</div>
+  </section>
+
+  <div class="chips" id="chips" aria-label="Подсветить"></div>
+
+  <div>
+    <div class="head" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer>Собрано из плана от 2 декабря. План начинается со 2 декабря. Время указано только там, где оно было в плане.</footer>
+</div>
+
+<script>
+// тег: lesha, danya, ilya, ask, comedy, arena, stream, open
+// [день, слот (у утро, в вечер, - без времени), текст, теги, под вопросом]
+const E=[
+["12-02","у","Илья: анонс Леры",["ilya"]],
+["12-02","в","Лёша: кусок большого и большой",["lesha"]],
+["12-03","у","Лёша: большой",["lesha"]],
+["12-04","-","Аск + анонс Арены",["ask","arena"]],
+["12-04","в","Обзор кампейнов",["open"]],
+["12-05","у","Аск + пост",["ask"]],
+["12-05","в","Лёша: большой",["lesha"]],
+["12-06","у","Аск + анонс Арены",["ask","arena"]],
+["12-06","-","Илья: видос",["ilya"]],
+
+["12-07","у","Даня: интеграция со стримом",["danya","stream"]],
+["12-07","в","Аск / Лёша",["ask","lesha"]],
+["12-08","у","Камеди",["comedy"]],
+["12-08","в","Кибер",["lesha"]],
+["12-09","у","Илья: анонс Леры",["ilya"]],
+["12-09","в","Свободный слот",["open"],1],
+["12-10","у","Свободный слот",["open"],1],
+["12-10","в","Кампейн + пост",["open"]],
+["12-11","-","Аск + анонс Арены",["ask","arena"]],
+["12-11","в","Обзор кампейнов",["open"]],
+["12-12","у","Аск + пост",["ask"]],
+["12-12","-","Свободный слот",["open"],1],
+["12-13","-","Аск + анонс Арены",["ask","arena"]],
+["12-13","-","Илья: видос",["ilya"]],
+
+["12-14","у","Даня: интеграция со стримом",["danya","stream"]],
+["12-14","в","Аск / Лёша",["ask","lesha"]],
+["12-15","у","Камеди",["comedy"]],
+["12-15","в","Кибер",["lesha"]],
+["12-16","у","Илья: анонс Леры",["ilya"]],
+["12-16","в","Большой видос + шортс к нему",["lesha"]],
+["12-17","у","Большой видос",["lesha"]],
+["12-17","в","Кампейн + пост",["open"]],
+["12-18","-","Аск + анонс Арены",["ask","arena"]],
+["12-19","-","Пуш большого видоса",["lesha"]],
+["12-18","в","Обзор кампейнов",["open"]],
+["12-19","-","Аск",["ask"]],
+["12-20","-","Аск + анонс Арены",["ask","arena"]],
+["12-20","-","Илья: видос",["ilya"]],
+
+["12-21","-","Лёша: видос",["lesha"]],
+["12-21","-","Даня (НГ)",["danya"]],
+["12-21","в","Аск / Лёша",["ask","lesha"]],
+["12-22","у","Камеди",["comedy"]],
+["12-22","в","Кибер",["lesha"]],
+["12-23","-","Илья: пост + анонс стрима",["ilya","stream"]],
+["12-23","в","Шортс к видосу",["lesha"]],
+["12-24","у","К большому видосу",["lesha"]],
+["12-24","в","Кампейн + пост",["open"]],
+["12-25","-","Новый год в Фаэруне",["open"],1],
+["12-25","-","Аск + анонс Арены",["ask","arena"]],
+["12-26","-","Про системы + анонс Арены",["arena"]],
+["12-26","-","Пуш большого видоса",["lesha"]],
+["12-27","-","Аск + анонс Арены",["ask","arena"]],
+["12-27","-","Илья: видос",["ilya"]],
+
+["12-28","-","Стрим: игра, новогодний шот",["stream"]],
+["12-28","-","Шортс: Даня",["danya"]],
+["12-28","-","Аск / Лёша",["ask","lesha"]],
+["12-29","у","Камеди",["comedy"]],
+["12-29","-","Лёша: Новый год в Киберпанке",["lesha"]],
+["12-30","-","Анонс джаст чатинга",["stream"]],
+["12-30","-","Стрим: джаст чатинг",["stream"]],
+["12-31","-","Свой «Голубой огонёк»: поздравление",["open"]]
+];
+const TAGS=[["all","Все"],["lesha","Лёша"],["danya","Даня"],["ilya","Илья"],["ask","Аск"],["comedy","Камеди"],["arena","Арена"],["stream","Стримы"],["open","Общее и свободные слоты"]];
+const SLOT={"у":"Утро","в":"Вечер","-":"В течение дня"};
+const WD=["пн","вт","ср","чт","пт","сб","вс"];
+const TODAY="12-02";
+let active="all";
+
+const chips=document.getElementById("chips");
+TAGS.forEach(([t,label])=>{
+  const b=document.createElement("button"); b.type="button"; b.className="chip"; b.setAttribute("aria-pressed",String(t===active));
+  if(t!=="all"){const i=document.createElement("i"); i.style.background="var(--"+t+")"; b.appendChild(i);}
+  b.appendChild(document.createTextNode(label));
+  b.addEventListener("click",()=>{active=t;[...chips.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render();});
+  chips.appendChild(b);
+});
+
+function render(){
+  const grid=document.getElementById("grid"); grid.textContent="";
+  // 30 ноября (пн) - 3 января (вс): 5 недель
+  for(let i=0;i<35;i++){
+    const d=new Date(2026,10,30+i), m=d.getMonth(), key=String(m+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const inPlan=(m===11&&d.getDate()>=2);
+    const items=E.filter(e=>e[0]===key);
+    const cell=document.createElement("div"); cell.className="day"+(inPlan?"":" out")+(items.length?"":" blank")+(key===TODAY?" today":"");
+    const num=document.createElement("div"); num.className="num";
+    num.textContent=d.getDate()+(m===10?" ноября":m===0?" января":"");
+    const wd=document.createElement("small"); wd.textContent=WD[i%7]+(key===TODAY?" · сегодня":""); num.appendChild(wd);
+    cell.appendChild(num);
+    ["у","в","-"].forEach(s=>{
+      const list=items.filter(e=>e[1]===s); if(!list.length) return;
+      const h=document.createElement("div"); h.className="slot"; h.textContent=SLOT[s]; cell.appendChild(h);
+      list.forEach(e=>{
+        const ev=document.createElement("div"); ev.className="ev"+(e[4]?" q":"")+(active!=="all"&&!e[3].includes(active)?" dim":"");
+        ev.style.setProperty("--c","var(--"+e[3][0]+")"); ev.textContent=e[2]+(e[4]&&e[2]!=="Свободный слот"?" (под вопросом)":"");
+        cell.appendChild(ev);
+      });
+    });
+    if(inPlan&&!items.length){const x=document.createElement("div"); x.className="empty"; x.textContent="ничего не запланировано"; cell.appendChild(x);}
+    grid.appendChild(cell);
+  }
+}
+render();
+</script>
+</body>
+</html>
